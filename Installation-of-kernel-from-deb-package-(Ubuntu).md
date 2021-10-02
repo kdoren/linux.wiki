@@ -27,14 +27,32 @@ cp /boot/config-$KERN /boot/firmware/$KERN/
 cp /boot/initrd.img-$KERN /boot/firmware/$KERN/
 cp /boot/firmware/config.txt{,.bak}
 cat > /boot/firmware/config.txt << EOF
-# Please DO NOT modify this file; if you need to modify the boot config, the
-# "usercfg.txt" file is the place to include user changes. Please refer to
-# the README file for a description of the various configuration files on
-# the boot partition.
-
 [pi4]
 max_framebuffers=2
+
 [all]
+cmdline=cmdline.txt
+
+# Enable the audio output, I2C and SPI interfaces on the GPIO header
+dtparam=audio=on
+dtparam=i2c_arm=on
+dtparam=spi=on
+
+# Enable the serial pins
+enable_uart=1
+
+# Comment out the following line if the edges of the desktop appear outside
+# the edges of your display
+disable_overscan=1
+
+# If you have issues with audio, you may try uncommenting the following line
+# which forces the HDMI output into HDMI mode instead of DVI (which doesn't
+# support audio output)
+#hdmi_drive=2
+
+# If you have a CM4, uncomment the following line to enable the USB2 outputs
+# on the IO board (assuming your CM4 is plugged into such a board)
+#dtoverlay=dwc2,dr_mode=host
 
 [all]
 kernel=vmlinuz-$KERN
@@ -42,22 +60,6 @@ initramfs initrd.img-$KERN
 os_prefix=$KERN/
 overlay_prefix=overlays/$(if [[ "$KERN" =~ 'v8' ]]; then echo -e "\narm_64bit=1"; fi)
 [all]
-
-[none]
-# pi4 stock kernel
-kernel=uboot_rpi_4_32b.bin
-device_tree_address=0x03000000
-[all]
-
-# The following settings are "defaults" expected to be overridden by the
-# included configuration. The only reason they are included is, again, to
-# support old firmwares which don't understand the "include" command.
-
-enable_uart=1
-cmdline=cmdline.txt
-
-include syscfg.txt
-include usercfg.txt
 
 EOF
 
