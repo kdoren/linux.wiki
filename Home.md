@@ -6,6 +6,9 @@ Alternative kernels include:
 * Low-Latency PREEMPT
 * 64-bit kernel with 32-bit userland
 
+**Building**
+* [[Building-PREEMPT_RT-kernel-for-Raspberry-Pi]]
+
 **Installation from deb packages:**
 
 * [[Installation-of-kernel-from-deb-package-(Raspberry-Pi-OS)]]
