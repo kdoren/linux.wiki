@@ -25,6 +25,7 @@ cp /boot/vmlinuz-$KERN /boot/firmware/$KERN/
 cp /boot/System.map-$KERN /boot/firmware/$KERN/
 cp /boot/config-$KERN /boot/firmware/$KERN/
 cp /boot/initrd.img-$KERN /boot/firmware/
+cp /boot/firmware/config.txt{,.bak}
 cat > /boot/firmware/config.txt << EOF
 
 # Please DO NOT modify this file; if you need to modify the boot config, the
