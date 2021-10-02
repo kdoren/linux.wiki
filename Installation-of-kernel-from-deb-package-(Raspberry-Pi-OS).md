@@ -28,7 +28,7 @@ cat >> /boot/config.txt << EOF
 
 [all]
 kernel=vmlinuz-$KERN
-# initramfs initrd.img-$KERN followkernel
+# initramfs initrd.img-$KERN
 os_prefix=$KERN/
 overlay_prefix=overlays/$(if [[ "$KERN" =~ 'v8' ]]; then echo -e "\narm_64bit=1"; fi)
 [all]
