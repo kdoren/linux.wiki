@@ -45,7 +45,6 @@ max_framebuffers=2
 [all]
 
 [all]
-# PREEMPT_RT kernel
 kernel=vmlinuz-$KERN
 initramfs initrd.img-$KERN followkernel
 os_prefix=$KERN/
