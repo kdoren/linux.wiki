@@ -10,6 +10,7 @@
 Example:  raspberrypi/linux has a merge commit for linux 5.10.59, and there exists rt patch set for 5.10.59.
 
 **To build:**  
+Either clone this repo for pre-patched sources, or  
 Get kernel sources and apply any patches:
 ```
 git clone https://github.com/raspberrypi/linux.git
