@@ -4,7 +4,7 @@ The instructions below are all run as root ("sudo su" to become root)
 In this example, KERN=5.10.59-rt51-v7l+ 
 
 
-To install from 32-bit .deb package, first install the desired deb package file (change as appropriate:
+To install from 32-bit .deb package, first install the desired deb package file (change as appropriate):
 ```
 apt install ./linux-image-5.10.59-rt51-v7l+_5.10.59-1_armhf.deb
 ```
