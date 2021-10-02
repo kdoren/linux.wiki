@@ -74,7 +74,7 @@ EOF
 Then reboot.
 ```
 $ uname -a
-Linux jambox 5.10.59-rt51-v7l+ #1 SMP PREEMPT_RT Fri Aug 20 20:28:57 PDT 2021 armv7l GNU/Linux
+Linux ubuntu 5.10.59-rt51-v7l+ #1 SMP PREEMPT_RT Fri Aug 20 20:28:57 PDT 2021 armv7l armv7l armv7l GNU/Linux
 ```
 multiple kernels, including both 32-bit and 64-bit can be installed on a 32-bit system.
 In that case, in config.txt, change [all] to [none] at beginning of config.txt section for all but the desired boot kernel.
