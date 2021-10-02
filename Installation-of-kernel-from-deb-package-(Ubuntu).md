@@ -27,18 +27,10 @@ cp /boot/config-$KERN /boot/firmware/$KERN/
 cp /boot/initrd.img-$KERN /boot/firmware/$KERN/
 cp /boot/firmware/config.txt{,.bak}
 cat > /boot/firmware/config.txt << EOF
-
 # Please DO NOT modify this file; if you need to modify the boot config, the
 # "usercfg.txt" file is the place to include user changes. Please refer to
 # the README file for a description of the various configuration files on
 # the boot partition.
-
-# The unusual ordering below is deliberate; older firmwares (in particular the
-# version initially shipped with bionic) don't understand the conditional
-# [sections] below and simply ignore them. The Pi4 doesn't boot at all with
-# firmwares this old so it's safe to place at the top. Of the Pi2 and Pi3, the
-# Pi3 uboot happens to work happily on the Pi2, so it needs to go at the bottom
-# to support old firmwares.
 
 [pi4]
 max_framebuffers=2
