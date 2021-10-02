@@ -1,5 +1,11 @@
+Ubuntu for Raspberry Pi normally uses its own kernel build, not the kernel for Raspberry Pi OS.  
+If you are running Ubuntu, it might be best to build a kernel for Raspberry Pi the Ubuntu way.  
+However, it is possible to install and run the Raspberry Pi OS kernel on Ubuntu.  
+One possible reason to do this is that Raspberry Pi OS kernel includes device drivers for HAT cards etc. that are not included in standard linux kernel.   
+This has had minimal testing, so please report your findings if you try it.
+
 We'll need to first install the desired deb package using apt,
-then set the bash variable KERN to the release being installed.
+then set the bash variable KERN to the release being installed.  
 The instructions below are all run as root ("sudo su" to become root)
 In this example, KERN=5.10.59-rt51-v7l+ 
 
