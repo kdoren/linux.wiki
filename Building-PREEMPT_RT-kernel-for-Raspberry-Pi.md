@@ -1,5 +1,7 @@
 ### Building PREEMPT_RT kernel for Raspberry Pi
 
+You can clone this repo for pre-patched sources if that meets your needs (you want different config options for same version).  
+Otherwise, you can work with upstream sources:  
 * Find and checkout a raspberrypi/linux commit which has a matching rt patch set
 * Typically, the commit will be titled "Merge remote-tracking branch 'stable/linux-5.10.y' into rpi-5.10.y" by "popcornmix"
 * get the matching patch set from https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/5.10/older
@@ -9,8 +11,7 @@
 
 Example:  raspberrypi/linux has a merge commit for linux 5.10.59, and there exists rt patch set for 5.10.59.
 
-**To build:**  
-Either clone this repo for pre-patched sources, or  
+**To build:**   
 Get kernel sources and apply any patches:
 ```
 git clone https://github.com/raspberrypi/linux.git
