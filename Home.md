@@ -11,3 +11,5 @@ Installation from deb pacakges:
 [[Installation-of-kernel-from-deb-package-(Raspberry-Pi-OS)]]
 
 [[Installation-of-kernel-from-deb-package-(Ubuntu)]]
+
+[[64-bit-kernel-with-32-bit-userland]]
