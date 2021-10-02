@@ -7,7 +7,8 @@ Alternative kernels include:
 * 64-bit kernel with 32-bit userland
 
 **Building**
-* [[Building-PREEMPT_RT-kernel-for-Raspberry-Pi]]
+* check under "Releases" to see if a pre-built kernel deb package is available:  https://github.com/kdoren/linux/releases
+* or build your own:  [[Building-PREEMPT_RT-kernel-for-Raspberry-Pi]]
 
 **Installation from deb packages:**
 
