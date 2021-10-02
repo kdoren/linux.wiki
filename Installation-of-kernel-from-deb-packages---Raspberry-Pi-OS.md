@@ -18,6 +18,7 @@ Then run the following commands (copy and paste the entire block):
 mkdir -p /boot/$KERN/overlays/
 cp -d /usr/lib/linux-image-$KERN/overlays/* /boot/$KERN/overlays/
 cp -dr /usr/lib/linux-image-$KERN/* /boot/$KERN/
+[[ -d /usr/lib/linux-image-$KERN/broadcom ]] && cp -d /usr/lib/linux-image-$KERN/broadcom/* /boot/$KERN/
 touch /boot/$KERN/overlays/README
 mv /boot/vmlinuz-$KERN /boot/$KERN/
 mv /boot/System.map-$KERN /boot/$KERN/
@@ -28,7 +29,7 @@ cat >> /boot/config.txt << EOF
 kernel=vmlinuz-$KERN
 # initramfs initrd.img-$KERN
 os_prefix=$KERN/
-overlay_prefix=overlays/
+overlay_prefix=overlays/$(if [[ "$KERN" =~ 'v8' ]]; then echo -e "\narm_64bit=1"; fi)
 [all]
 EOF
 
