@@ -9,8 +9,8 @@
 
 Example:  raspberrypi/linux has a merge commit for linux 5.10.59, and there exists rt patch set for 5.10.59.
 
-**To build:**
-
+**To build:**  
+Get kernel sources and apply any patches:
 ```
 git clone https://github.com/raspberrypi/linux.git
 wget https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/5.10/older/patch-5.10.59-rt51.patch.xz
@@ -22,9 +22,12 @@ xzcat ../patch-5.10.59-rt51.patch.xz | patch -p1
 cat ../0001-usb-dwc_otg-fix-system-lockup.patch | patch -p1
 ```
 
-Then configure and build as usual. 
+Install any build prerequisites:  [[Kernel-Build-Prerequisites]]
 
-In "make menuconfig", I use options: PREEMPT_RT, 1000 Hz timer, performance CPU governor. 
+Then configure and build. 
+
+In "make menuconfig", I use options: PREEMPT_RT, 1000 Hz timer, performance CPU governor.  
+Building 64-bit PREEMPT_RT kernel requires disabling KVM.  
 Make sure to save the config in the default file ".config"  
 
 **32-bit kernel:**
