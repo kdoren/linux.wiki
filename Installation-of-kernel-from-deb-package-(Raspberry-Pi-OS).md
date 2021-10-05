@@ -1,16 +1,18 @@
 We'll need to first install the desired deb package using apt,
 then set the bash variable KERN to the release being installed.
 The instructions below are all run as root ("sudo su" to become root)
-In this example, KERN=5.10.59-rt51-v7l+ 
 
+If installing a 64-bit kernel on a 32-bit system, first see [[64-bit-kernel-with-32-bit-userland]]
 
-To install from 32-bit .deb package, first install the desired deb package file (change as appropriate):
+To install from .deb package, first install the desired deb package file (change as appropriate):
 ```
-apt install ./linux-image-5.10.59-rt51-v7l+_5.10.59-1_armhf.deb
+apt install ./linux-image-5.10.59-rt51-v7l+_5.10.59-1_armhf.deb     # 32-bit kernel
+apt install ./linux-image-5.10.59-rt51-v8+_5.10.59-1_arm64.deb      # 64-bit kernel
 ```
 Then set bash variable KERN to the release being installed (change as appropriate):
 ```
-KERN=5.10.59-rt51-v7l+
+KERN=5.10.59-rt51-v7l+   # 32-bit kernel
+KERN=5.10.59-rt51-v8+    # 64-bit kernel
 ```
 
 Then run the following commands (copy and paste the entire block):
