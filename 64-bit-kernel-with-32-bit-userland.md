@@ -1,6 +1,6 @@
 It's possible to run a 64-bit kernel on a system where everything else is 32-bits.
 
-When installing from deb packages, the OS needs to have the arm65 architecture enabled.
+When installing from deb packages, the OS needs to have the arm64 architecture enabled.
 However, this will cause apt to try to read 64-bit packages from any connected apt repos.
 The solution is to set "arch=armhf" for all repos that apt knows about (under /etc/apt/)
 
