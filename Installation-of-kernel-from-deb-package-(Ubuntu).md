@@ -9,15 +9,15 @@ then set the bash variable KERN to the release being installed.
 The instructions below are all run as root ("sudo su" to become root)
 In this example, KERN=5.10.59-rt51-v7l+ 
 
-To install from .deb package, first install the desired deb package file (change as appropriate):
+To install from .deb package, first install the desired linux-image deb package file (change as appropriate):
 ```
-apt install ./linux-image-5.10.59-rt51-v7l+_5.10.59-1_armhf.deb     # 32-bit kernel
-apt install ./linux-image-5.10.59-rt51-v8+_5.10.59-1_arm64.deb      # 64-bit kernel
+apt install ./linux-image-5.10.73-rt54-v7l+_5.10.73-1_armhf.deb     # 32-bit kernel
+apt install ./linux-image-5.10.73-rt54-v8+_5.10.73-1_arm64.deb      # 64-bit kernel
 ```
 Then set bash variable KERN to the release being installed (change as appropriate):
 ```
-KERN=5.10.59-rt51-v7l+   # 32-bit kernel
-KERN=5.10.59-rt51-v8+    # 64-bit kernel
+KERN=5.10.73-rt54-v7l+   # 32-bit kernel
+KERN=5.10.73-rt54-v8+    # 64-bit kernel
 ```
 
 Then run the following commands (copy and paste the entire block).
@@ -76,7 +76,7 @@ EOF
 Then reboot.
 ```
 $ uname -a
-Linux ubuntu 5.10.59-rt51-v7l+ #1 SMP PREEMPT_RT Fri Aug 20 20:28:57 PDT 2021 armv7l armv7l armv7l GNU/Linux
+Linux ubuntu 5.10.73-rt54-v7l+ #1 SMP PREEMPT_RT Sat Oct 16 09:13:55 PDT 2021 armv7l armv7l armv7l GNU/Linux
 ```
 multiple kernels, including both 32-bit and 64-bit can be installed on a 32-bit system.
 In that case, in config.txt, change [all] to [none] at beginning of config.txt section for all but the desired boot kernel.
