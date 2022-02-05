@@ -10,7 +10,7 @@ sudo apt-get install flex bison libncurses-dev libssl-dev
 Thanks to this link:  https://www.tal.org/tutorials/raspberry-pi3-build-64-bit-kernel
 
 ```
-sudo apt-get install build-essential libgmp-dev libmpfr-dev libmpc-dev libisl-dev libncurses5-dev bc git-core bison flex
+sudo apt-get install build-essential libgmp-dev libmpfr-dev libmpc-dev libisl-dev libncurses5-dev bc git-core bison flex texinfo
 ```
 
 Create and enter an appropriate work directory:
