@@ -34,6 +34,7 @@ cp /boot/System.map-$KERN /boot/firmware/$KERN/
 cp /boot/config-$KERN /boot/firmware/$KERN/
 cp /boot/initrd.img-$KERN /boot/firmware/$KERN/
 cp /boot/firmware/config.txt{,.bak}
+cp /boot/cmdline.txt /boot/$KERN/
 cat > /boot/firmware/config.txt << EOF
 [pi4]
 max_framebuffers=2
