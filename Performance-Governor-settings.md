@@ -17,7 +17,8 @@ service --status-all | grep raspi-config
  [ + ]  raspi-config
 ```
 
-install rcconf package:
+install rcconf package, and use it to disable raspi-config service.
+rcconf can also be run without arguments view/set other rc-type services.
 ```
 sudo apt -y install rcconf
 sudo rcconf --off raspi-config
