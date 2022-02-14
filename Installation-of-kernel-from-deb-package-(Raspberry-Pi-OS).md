@@ -26,7 +26,6 @@ mv /boot/vmlinuz-$KERN /boot/$KERN/
 mv /boot/initrd.img-$KERN /boot/$KERN/
 mv /boot/System.map-$KERN /boot/$KERN/
 cp /boot/config-$KERN /boot/$KERN/
-cp /boot/cmdline.txt /boot/$KERN/
 cat >> /boot/config.txt << EOF
 
 [all]
