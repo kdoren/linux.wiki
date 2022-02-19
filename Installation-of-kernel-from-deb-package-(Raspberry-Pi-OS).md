@@ -17,11 +17,11 @@ KERN=5.10.73-rt54-v8+    # 64-bit kernel
 
 Then run the following commands (copy and paste the entire block):
 ```
-mkdir -p /boot/$KERN/overlays/
-cp -d /usr/lib/linux-image-$KERN/overlays/* /boot/$KERN/overlays/
+mkdir -p /boot/$KERN/o/
+cp -d /usr/lib/linux-image-$KERN/overlays/* /boot/$KERN/o/
 cp -dr /usr/lib/linux-image-$KERN/* /boot/$KERN/
 [[ -d /usr/lib/linux-image-$KERN/broadcom ]] && cp -d /usr/lib/linux-image-$KERN/broadcom/* /boot/$KERN/
-touch /boot/$KERN/overlays/README
+touch /boot/$KERN/o/README
 mv /boot/vmlinuz-$KERN /boot/$KERN/
 mv /boot/initrd.img-$KERN /boot/$KERN/
 mv /boot/System.map-$KERN /boot/$KERN/
@@ -32,7 +32,7 @@ cat >> /boot/config.txt << EOF
 kernel=vmlinuz-$KERN
 # initramfs initrd.img-$KERN
 os_prefix=$KERN/
-overlay_prefix=overlays/$(if [[ "$KERN" =~ 'v8' ]]; then echo -e "\narm_64bit=1"; fi)
+overlay_prefix=o/$(if [[ "$KERN" =~ 'v8' ]]; then echo -e "\narm_64bit=1"; fi)
 [all]
 EOF
 
@@ -45,3 +45,5 @@ Linux jambox 5.10.73-rt54-v7l+ #1 SMP PREEMPT_RT Sat Oct 16 09:13:55 PDT 2021 ar
 ```
 multiple kernels, including both 32-bit and 64-bit can be installed on a 32-bit system.
 In that case, in config.txt, change [all] to [none] at beginning of config.txt section for all but the desired boot kernel.
+
+overlay prefix/subdirectory is set to "o/' instead of "pverlays/" to avoid overlay load failures with long filenames.
