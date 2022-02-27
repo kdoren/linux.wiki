@@ -46,4 +46,4 @@ Linux jambox 5.10.73-rt54-v7l+ #1 SMP PREEMPT_RT Sat Oct 16 09:13:55 PDT 2021 ar
 multiple kernels, including both 32-bit and 64-bit can be installed on a 32-bit system.
 In that case, in config.txt, change [all] to [none] at beginning of config.txt section for all but the desired boot kernel.
 
-overlay prefix/subdirectory is set to "o/' instead of "pverlays/" to avoid overlay load failures with long filenames.
+overlay prefix/subdirectory is set to "o/' instead of "overlays/" to avoid overlay load failures with long filenames.
