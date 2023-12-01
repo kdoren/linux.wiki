@@ -19,7 +19,7 @@ Then run the following commands (copy and paste the entire block):
 ```
 KERNDIR=/boot/$KERN
 [[ -d /boot/firmware ]] && KERNDIR=/boot/firmware/$KERN
-mkdir -p /$KERNDIR/o/
+mkdir -p /$KERNDIR/
 cp -dr /usr/lib/linux-image-$KERN/* /$KERNDIR/
 mv $KERNDIR/overlays $KERNDIR/o
 [[ -d /usr/lib/linux-image-$KERN/broadcom ]] && cp -d /usr/lib/linux-image-$KERN/broadcom/* /$KERNDIR/
