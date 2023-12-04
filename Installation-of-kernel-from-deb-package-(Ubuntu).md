@@ -1,3 +1,12 @@
+#### Update Dec 4, 2023:
+Installation of kernel for Raspberry PI OS has changed for Debian Bookworm, and is now similar to installation for Ubuntu.  
+If installing kernel under Ubuntu, please first try the procedure for Raspberry Pi OS.  
+That procedure now works for Ubuntu 23, but has not been extensively tested, so please report results.
+
+See: https://github.com/kdoren/linux/wiki/Installation-of-kernel-from-deb-package-(Raspberry-Pi-OS)
+
+******************************************
+
 Ubuntu for Raspberry Pi normally uses its own kernel build, not the kernel for Raspberry Pi OS.  
 If you are running Ubuntu, it might be best to build a kernel for Raspberry Pi the Ubuntu way.  
 However, it is possible to install and run the Raspberry Pi OS kernel on Ubuntu.  
