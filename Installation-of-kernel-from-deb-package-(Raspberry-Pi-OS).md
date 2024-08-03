@@ -11,8 +11,8 @@ apt install ./linux-image-6.1.54-rt15-v8+_6.1.54-1_arm64.deb      # 64-bit kerne
 ```
 Then set bash variable KERN to the release being installed (change as appropriate):
 ```
-KERN=6.1.54-rt15-v7l+   # 32-bit kernel
-KERN=6.1.54-rt15-v8+    # 64-bit kernel
+export KERN=6.1.54-rt15-v7l+   # 32-bit kernel
+export KERN=6.1.54-rt15-v8+    # 64-bit kernel
 ```
 
 Then run the following commands (copy and paste the entire block):
