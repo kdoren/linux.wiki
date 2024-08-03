@@ -18,7 +18,8 @@ KERN=6.1.54-rt15-v8+    # 64-bit kernel
 Then run the following commands (copy and paste the entire block):
 ```
 KERNDIR=/boot/$KERN
-[[ -d /boot/firmware ]] && KERNDIR=/boot/firmware/$KERN
+CONFDIR=/boot
+[[ -d /boot/firmware ]] && KERNDIR=/boot/firmware/$KERN && CONFDIR=/boot/firmware
 mkdir -p /$KERNDIR/
 cp -dr /usr/lib/linux-image-$KERN/* /$KERNDIR/
 mv $KERNDIR/overlays $KERNDIR/o
@@ -28,12 +29,12 @@ cp /boot/vmlinuz-$KERN /$KERNDIR/
 cp /boot/initrd.img-$KERN /$KERNDIR/
 cp /boot/System.map-$KERN /$KERNDIR/
 cp /boot/config-$KERN /$KERNDIR/
-cp /boot/cmdline.txt /$KERNDIR/
-cat >> /boot/config.txt << EOF
+cp /$CONFDIR/cmdline.txt /$KERNDIR/
+cat >> /$CONFDIR/config.txt << EOF
 
 [all]
 kernel=vmlinuz-$KERN
-# initramfs initrd.img-$KERN
+initramfs initrd.img-$KERN
 os_prefix=$KERN/
 overlay_prefix=o/$(if [[ "$KERN" =~ 'v8' ]]; then echo -e "\narm_64bit=1"; fi)
 [all]
