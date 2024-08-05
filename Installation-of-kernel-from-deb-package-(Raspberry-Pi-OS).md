@@ -1,4 +1,4 @@
-Note:  The current Raspberry Pi OS is now 64-bit Debian "Bookworm", which has new requirements for kernel deb packages (names must end with -rpi-v8 or -rpi-2712, and file README must exist in the deb package /overlays directory.  Releases posted in this repo starting with 6.6.35-rt34 (Aug 2024) comply with this, but earlier releases do not.  Also, the official Raspberry Pi OS now are configured as low-latency desktop preemption model, which likely eliminates the need to post low-latency kernel builds here.
+Note:  The current Raspberry Pi OS is now 64-bit Debian "Bookworm", which has new requirements for kernel deb packages (names must end with -rpi-v8 or -rpi-2712 (no + sign at the end), and file README must exist in the deb package /overlays directory.  Releases posted in this repo starting with 6.6.35-rt34 (Aug 2024) comply with this, but earlier releases do not.  Also, the official Raspberry Pi OS now are configured as low-latency desktop preemption model, which likely eliminates the need to post low-latency kernel builds here.
 
 We'll need to first install the desired deb package using apt,
 then set the bash variable KERN to the release being installed.
