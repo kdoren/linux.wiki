@@ -1,18 +1,20 @@
-Note:  The current Raspberry Pi OS is now 64-bit Debian "Bookworm", which has new requirements for kernel deb packages (names must end with -rpi-v8 or -rpi-2712 (no + sign at the end), and file README must exist in the deb package /overlays directory.  Releases posted in this repo starting with 6.6.35-rt34 (Aug 2024) comply with this, but earlier releases do not.  Also, the official Raspberry Pi OS now are configured as low-latency desktop preemption model, which likely eliminates the need to post low-latency kernel builds here.
+Note:  The current Raspberry Pi OS is now 64-bit Debian "Bookworm", where the standard kernel install process requires deb packages follow certain rules (names must end with -rpi-v8 or -rpi-2712 (no + sign at the end), and file README must exist in the deb package /overlays directory.  We are intentionally not conforming to this, because we want our kernels stored in a separate directory under /boot/firmware/.  This allows multiple kernels to be installed, and to switch between them by enabling/disabling a section of /boot/firmware/config.txt. 
 
 We'll need to first install the desired deb package using apt,
 then set the bash variable KERN to the release being installed.
 The instructions below are all run as root ("sudo su" to become root)
 
-To install from .deb package, first install the desired linux-image deb package file (change as appropriate):
+To install from .deb package, first install the desired linux-image deb package file (change as appropriate).
 ```
-apt install ./linux-image-6.6.35-rt34-rpi-2712_6.6.35-1_arm64.deb   # Raspberry Pi 5
-apt install ./linux-image-6.6.35-rt34-rpi-v8_6.6.35-1_arm64.deb     # Raspberry Pi 4
+apt install ./linux-image-6.6.35-rt34-rpi-2712+_6.6.35-1_arm64.deb   # Raspberry Pi 5
+apt install ./linux-image-6.6.35-rt34-rpi-v8+_6.6.35-1_arm64.deb     # Raspberry Pi 4
 ```
+Note: apt install of kernel deb packages will throw errors (non-supported kernel version, initramfs generation).  This is what we want, because it allows us to easily disable the new kernel and boot to the standard kernel.
+
 Then set bash variable KERN to the release being installed (change as appropriate):
 ```
-export KERN=6.6.35-rt34-rpi-2712   # Raspberry Pi 5
-export KERN=6.6.35-rt34-rpi-v8     # Raspberry Pi 4
+export KERN=6.6.35-rt34-rpi-2712+   # Raspberry Pi 5
+export KERN=6.6.35-rt34-rpi-v8+     # Raspberry Pi 4
 ```
 
 Then run the following commands (copy and paste the entire block):
@@ -36,7 +38,7 @@ cat >> /$CONFDIR/config.txt << EOF
 kernel=vmlinuz-$KERN
 initramfs initrd.img-$KERN
 os_prefix=$KERN/
-overlay_prefix=o/$(if [[ "$KERN" =~ 'v8' ]]; then echo -e "\narm_64bit=1"; fi)
+overlay_prefix=o/$(if [[ "$KERN" =~ (v8|2712) ]]; then echo -e "\narm_64bit=1"; fi)
 [all]
 EOF
 
@@ -45,7 +47,7 @@ EOF
 Then reboot.
 ```
 $ uname -a
-Linux raspberrypi 6.6.35-rt34-rpi-2712 #1 SMP PREEMPT_RT Mon Aug  5 02:04:40 PDT 2024 aarch64 GNU/Linux
+Linux raspberrypi 6.6.35-rt34-rpi-2712+ #1 SMP PREEMPT_RT Mon Aug  5 02:04:40 PDT 2024 aarch64 GNU/Linux
 ```
 multiple kernels can be installed on the same system.
 In that case, in config.txt, change [all] to [none] at beginning of config.txt section for all but the desired boot kernel.
