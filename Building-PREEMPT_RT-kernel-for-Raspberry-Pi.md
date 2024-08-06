@@ -1,8 +1,10 @@
 ### Building PREEMPT_RT kernel for Raspberry Pi
 
+These instructions are for building a 64-bit kernel on a 64-bit system.  You can build on Raspberry Pi 64-bit if you have a USD SSD.  I currently build on a Debian 12 VM (4 vCPU, builds take around 10 mins) running on an M3 Mac under VMware Fusion (which is free for personal use, and very good).
+
 You can clone this repo for pre-patched sources if that meets your needs (you want different config options for same version).  
 Otherwise, you can work with upstream sources:  
-* Find and checkout a raspberrypi/linux commit which has a matching rt patch set
+* Find and checkout a raspberrypi/linux commit for a kernel version which has a matching rt patch set
 * Typically, the commit will be titled "Merge remote-tracking branch 'stable/linux-6.6.y' into rpi-6.6.y" by "popcornmix"
 * get the matching patch set from https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/6.6/older
 * Pi3 operation requires the same raspberry-pi rt patches that were used on the "official" rpi-4.19.y-rt kernel.
