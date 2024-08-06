@@ -37,25 +37,12 @@ export KERNEL=kernel8       # Pi4
 make bcm2711_defconfig      # Pi4
 # make bcm2712_defconfig      # Pi5
 make menuconfig
-  # set General -> Local version to "-rpi-v8" or "rpi-2712"
+  # set General -> Local version: Leave as-is, or change to "-rpi-v8" or "rpi-2712"
   # set General -> Preemption Model to "Fully Preeemptible Kernel (Real-Time)"
   # I disable "Virtualization"
   # I set Kernel Features -> Timer frequency to 1000 HZ
   # I set CPU Power Management -> CPU Frequency Scaling -> Default CPUFreq governor to "performance"
   # Save as ".config"
 make -j4 Image modules dtbs          # if building 32-bit kernal, use "zImage" instead of "Image"
-make LOCALVERSION= -j4 bindeb-pkg    # the "LOCALVERION=" is needed to avoid the "+" at the end of the package name 
-```
-
-Now we need to inject file "README" into the deb package, overwriting original deb package file:
-
-```
-cd ..
-DEBFILE=linux-image-6.6.35-rt34-rpi-v8_6.6.35-1_arm64.deb
-TMPDIR=/tmp/extract_${DEBFILE%%_*}
-mkdir $TMPDIR
-dpkg-deb -R $DEBFILE $TMPDIR/
-cp linux/arch/arm64/boot/dts/overlays/README $TMPDIR/usr/lib/${DEBFILE%%_*}/overlays/
-dpkg-deb -b $TMPDIR $DEBFILE   # overwrites original deb package file
-rm -rf $TMPDIR
+make -j4 bindeb-pkg
 ```
