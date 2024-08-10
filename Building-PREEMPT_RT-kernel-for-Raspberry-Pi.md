@@ -37,7 +37,7 @@ export KERNEL=kernel8       # Pi4
 make bcm2711_defconfig      # Pi4
 # make bcm2712_defconfig      # Pi5
 make menuconfig
-  # set General -> Local version: Leave as-is, or change to "-rpi-v8" or "rpi-2712"
+  # set General -> Local version: Leave as-is, or change to "-rpi-v8" or "-rpi-2712"
   # set General -> Preemption Model to "Fully Preeemptible Kernel (Real-Time)"
   # I disable "Virtualization"
   # I set Kernel Features -> Timer frequency to 1000 HZ
