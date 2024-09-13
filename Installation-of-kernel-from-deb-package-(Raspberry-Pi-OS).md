@@ -6,15 +6,15 @@ The instructions below are all run as root ("sudo su" to become root)
 
 To install from .deb package, first install the desired linux-image deb package file (change as appropriate).
 ```
-apt install ./linux-image-6.6.35-rt34-rpi-2712+_6.6.35-1_arm64.deb   # Raspberry Pi 5
-apt install ./linux-image-6.6.35-rt34-rpi-v8+_6.6.35-1_arm64.deb     # Raspberry Pi 4
+apt install ./linux-image-6.6.50-rt42-v8+_6.6.50-1_arm64.deb         # Raspberry Pi 4
+apt install ./linux-image-6.6.50-rt42-v8-16k+_6.6.50-1_arm64.deb     # Raspberry Pi 5
 ```
 Note: apt install of kernel deb packages will throw errors (non-supported kernel version, initramfs generation).  This is what we want, because it allows us to easily disable the new kernel and boot to the standard kernel.
 
 Then set bash variable KERN to the release being installed (change as appropriate):
 ```
-export KERN=6.6.35-rt34-rpi-2712+   # Raspberry Pi 5
-export KERN=6.6.35-rt34-rpi-v8+     # Raspberry Pi 4
+export KERN=6.6.50-rt42-v8+         # Pi4 64-bit kernel
+export KERN=6.6.50-rt42-v8-16k+     # Pi5 64-bit kernel
 ```
 
 Then run the following commands (copy and paste the entire block):
