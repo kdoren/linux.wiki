@@ -13,6 +13,7 @@ Note: apt install of kernel deb packages will throw errors (non-supported kernel
 
 Then set bash variable KERN to the release being installed (change as appropriate):
 ```
+# Use the value for KERN specified in the release notes
 export KERN=6.6.50-rt42-v8+         # Pi4 64-bit kernel
 export KERN=6.6.50-rt42-v8-16k+     # Pi5 64-bit kernel
 ```
@@ -49,7 +50,11 @@ Then reboot.
 $ uname -a
 Linux raspberrypi 6.6.35-rt34-rpi-2712+ #1 SMP PREEMPT_RT Mon Aug  5 02:04:40 PDT 2024 aarch64 GNU/Linux
 ```
-multiple kernels can be installed on the same system.
-In that case, in config.txt, change [all] to [none] at beginning of config.txt section for all but the desired boot kernel.
+Multiple kernels can be installed on the same system.
+In that case, in config.txt, change [all] to [none] at beginning of /boot/firmware/config.txt section for all but the desired boot kernel. 
 
-overlay prefix/subdirectory is set to "o/' instead of "overlays/" to avoid overlay load failures with long filenames.
+Revert to the stock kernel by changing [all] to [none] at the beginning of /boot/firmware/config.txt section for any & all kernels installed using this procedure.
+
+To completely remove a kernel installed using this procedure, make sure it's not running (disable in /boot/firmware/config/txt & reboot.  Then (1) manually delete the kernel's section from /boot/firmware/config.txt, (2) uninstall the package with: apt remove linux-imaga-$KERN, (3) remove the overlay directory with: rm -rf /boot/firmware/$KERN/ (be very careful, I suggest typing or pasting the value for $KERN).
+
+Note: overlay prefix/subdirectory is set to "o/' instead of "overlays/" to avoid overlay load failures with long filenames.
