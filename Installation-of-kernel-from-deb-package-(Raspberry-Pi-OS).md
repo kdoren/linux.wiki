@@ -1,6 +1,6 @@
 Note:  The current Raspberry Pi OS is now 64-bit Debian "Bookworm", where the standard kernel install process requires deb packages follow certain rules (names must end with -rpi-v8 or -rpi-2712 (no + sign at the end), and file README must exist in the deb package /overlays directory.  We are intentionally not conforming to this, because we want our kernels stored in a separate directory under /boot/firmware/.  This allows multiple kernels to be installed, and to switch between them by enabling/disabling a section of /boot/firmware/config.txt. 
 
-Note:  RPi 3 PEEMPT_RT kernel requires specific patches, and 32-bit build.  Please use the 32-bit kernel 6.1.54-rt15 (under "Releases").
+Note:  RPi 3 PEEMPT_RT kernel requires specific patches, and 32-bit build.  Please use 32-bit kernel 6.1.54-rt15 (under "Releases").
 
 We'll need to first install the desired deb package using apt,
 then set the bash variable KERN to the release being installed.
@@ -10,6 +10,7 @@ To install from .deb package, first install the desired linux-image deb package 
 ```
 apt install ./linux-image-6.6.50-rt42-v8+_6.6.50-1_arm64.deb         # Raspberry Pi 4
 apt install ./linux-image-6.6.50-rt42-v8-16k+_6.6.50-1_arm64.deb     # Raspberry Pi 5
+apt install ./linux-image-6.1.54-rt15-v7l+_6.1.54-1_armhf.deb.       # Raspberry Pi 3
 ```
 Note: apt install of kernel deb packages will throw errors (non-supported kernel version, initramfs generation).  This is what we want, because it allows us to easily disable the new kernel and boot to the standard kernel.
 
@@ -18,6 +19,7 @@ Then set bash variable KERN to the release being installed (change as appropriat
 # Use the value for KERN specified in the release notes
 export KERN=6.6.50-rt42-v8+         # Pi4 64-bit kernel
 export KERN=6.6.50-rt42-v8-16k+     # Pi5 64-bit kernel
+export KERN=6.1.54-rt15-v7l+        # Pi3 32-bit kernel
 ```
 
 Then run the following commands (copy and paste the entire block):
