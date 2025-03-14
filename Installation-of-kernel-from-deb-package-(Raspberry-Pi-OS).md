@@ -1,5 +1,7 @@
 Note:  The current Raspberry Pi OS is now 64-bit Debian "Bookworm", where the standard kernel install process requires deb packages follow certain rules (names must end with -rpi-v8 or -rpi-2712 (no + sign at the end), and file README must exist in the deb package /overlays directory.  We are intentionally not conforming to this, because we want our kernels stored in a separate directory under /boot/firmware/.  This allows multiple kernels to be installed, and to switch between them by enabling/disabling a section of /boot/firmware/config.txt. 
 
+Note:  RPi 3 PEEMPT_RT kernel requires specific patches, and 32-bit build.  Please use the 32-bit kernel 6.1.54-rt15 (under "Releases").
+
 We'll need to first install the desired deb package using apt,
 then set the bash variable KERN to the release being installed.
 The instructions below are all run as root ("sudo su" to become root)
